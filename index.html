@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ironman — Image Display</title>
+  <style>
+    :root{--bg:#0b1220;--card:#0f1724;--accent:#ff3b3b;--glass: rgba(255,255,255,0.06)}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef8;background:linear-gradient(180deg,#071026 0%, #081228 60%);}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:36px;box-sizing:border-box}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px);border-radius:16px;padding:20px;max-width:1100px;width:100%;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#8b0000,#ff4b4b);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 18px rgba(255,64,64,0.08)}
+    h1{font-size:18px;margin:0}
+    p.lead{margin:0;color:#9fb1cc;font-size:13px}
+    figure{margin:16px 0 8px;border-radius:12px;overflow:hidden;background:var(--card)}
+    img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}
+    figcaption{padding:10px 8px 0;color:#b8d1ea;font-size:13px}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .btn{padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:600;background:linear-gradient(90deg,#1b6df0,#2aa7ff);color:white;text-decoration:none}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#a9c7e6}
+    .meta{margin-left:auto;color:#7ea6d6;font-size:13px}
+    @media (max-width:640px){.card{padding:12px}.logo{width:40px;height:40px}.meta{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="logo">IM</div>
+        <div>
+          <h1>Ironman — Image Showcase</h1>
+          <p class="lead">Responsive single-file webpage. Save <code>index.html</code> and place the image file <code>irm.jpg</code> in the same folder.</p>
+        </div>
+        <div class="meta">Built: Single file</div>
+      </header>
+
+      <figure>
+        <img id="hero" src="irm.jpg" alt="Ironman image" />
+        <figcaption id="cap">Patrician College — Example image display</figcaption>
+      </figure>
+
+      <div class="controls">
+        <a class="btn" id="viewFull">Open Fullscreen</a>
+        <a class="btn ghost" id="download" href="irm.jpg" download="ironman.jpg">Download Image</a>
+        <a class="btn ghost" id="openInNew" target="_blank" href="irm.jpg">Open Raw</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hero = document.getElementById('hero');
+    const viewFull = document.getElementById('viewFull');
+    viewFull.addEventListener('click', ()=>{
+      if (hero.requestFullscreen) hero.requestFullscreen();
+      else if (hero.webkitRequestFullscreen) hero.webkitRequestFullscreen();
+      else alert('Fullscreen not supported in this browser.');
+    });
+
+    // graceful fallback if image missing
+    hero.addEventListener('error', ()=>{
+      hero.alt = 'Image not found. Make sure the file irm.jpg is located beside this HTML file.';
+      document.getElementById('cap').textContent = 'Image not found — put irm.jpg in same folder as this file.';
+      document.getElementById('download').style.display = 'none';
+      document.getElementById('openInNew').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
